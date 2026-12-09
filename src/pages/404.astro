@@ -1,0 +1,27 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Contenedor from "../components/ui/Contenedor.astro";
+---
+
+<Layout
+  title="Página no encontrada | Indie Lab Ecuador"
+  description="La página que buscas no está disponible en Indie Lab Ecuador. Regresa al inicio para descubrir la escena musical independiente."
+>
+  <section class="py-24 md:py-32">
+    <Contenedor>
+      <p class="text-sm tracking-widest text-texto-suave uppercase">Error 404</p>
+
+      <h1 class="mt-4 text-5xl md:text-7xl">Esta página no existe</h1>
+
+      <p class="mt-6 max-w-xl text-lg text-texto-suave">
+        La dirección está mal escrita o la página ya no está.
+      </p>
+
+      <div class="mt-10">
+        <a href="/" class="inline-flex items-center rounded-full border px-6 py-3">
+          Volver al inicio
+        </a>
+      </div>
+    </Contenedor>
+  </section>
+</Layout>

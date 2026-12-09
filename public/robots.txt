@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://indie-lab-ecuador.gabrielavivarona.workers.dev/sitemap-index.xml
