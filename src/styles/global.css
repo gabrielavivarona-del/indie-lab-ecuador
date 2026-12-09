@@ -11,7 +11,17 @@
   --color-marca-contraste: #061523;
 }
 /* El h1 de cada página usa la misma clase/escala visual del h2 original. */
-body { min-width: 320px; }
-#main { min-height: 65vh; }
-#main > astro-island, #main > section { display: block; }
-:focus-visible { outline: 2px solid var(--color-marca); outline-offset: 3px; }
+body {
+  min-width: 320px;
+}
+#main {
+  min-height: 65vh;
+}
+#main > astro-island,
+#main > section {
+  display: block;
+}
+:focus-visible {
+  outline: 2px solid var(--color-marca);
+  outline-offset: 3px;
+}

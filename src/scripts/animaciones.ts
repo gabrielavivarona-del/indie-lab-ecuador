@@ -9,9 +9,13 @@ export function iniciarAnimaciones() {
     document.querySelectorAll<HTMLElement>(".reveal").forEach((elemento) => {
       if (registrados.has(elemento)) return;
       registrados.add(elemento);
-      inView(elemento, () => {
-        elemento.classList.add("in");
-      }, { amount: 0.07 });
+      inView(
+        elemento,
+        () => {
+          elemento.classList.add("in");
+        },
+        { amount: 0.07 },
+      );
     });
   };
   registrar();
