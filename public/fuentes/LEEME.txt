@@ -1,0 +1,9 @@
+FUENTES LOCALES PENDIENTES
+
+El paquete original no incluye los binarios de las tipografías. Para habilitar la identidad tipográfica completa, coloca aquí los archivos oficiales con licencia SIL Open Font License:
+- space-grotesk-variable.ttf
+- manrope-variable.ttf
+- ibm-plex-mono-regular.ttf
+- ibm-plex-mono-medium.ttf
+
+No se carga Google Fonts ni se simula que las fuentes estén instaladas. Mientras falten los archivos, el sitio utiliza alternativas del sistema.

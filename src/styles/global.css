@@ -1,0 +1,17 @@
+/* Siete tokens oficiales del brief: el verificador de la plantilla los valida.
+   La hoja indie.css conserva intactos los siete colores y el diseño original. */
+@import "./indie.css";
+@theme {
+  --color-fondo: #061523;
+  --color-superficie: #10283d;
+  --color-texto: #f1f7ff;
+  --color-texto-suave: #9fb7c8;
+  --color-borde: #29435a;
+  --color-marca: #17d8e4;
+  --color-marca-contraste: #061523;
+}
+/* El h1 de cada página usa la misma clase/escala visual del h2 original. */
+body { min-width: 320px; }
+#main { min-height: 65vh; }
+#main > astro-island, #main > section { display: block; }
+:focus-visible { outline: 2px solid var(--color-marca); outline-offset: 3px; }

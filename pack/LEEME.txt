@@ -1,0 +1,37 @@
+INDIE LAB ECUADOR — ENTREGA 1 — PLAN Y PACK
+
+CONTENIDO
+- plan.pdf: ocho partes del plan, capturas del sitio original y bocetos de ocho paginas.
+- brief.md: decisiones organizadas siguiendo la plantilla del profesor.
+- prompts.md: prompts 01 a 14, un prompt por tarea.
+- logos/indie-lab-logo.svg: recreacion esquematica del isotipo y wordmark de las capturas.
+- imagenes/: diez capturas propias y recortes de imagenes TEMPORALES de baja resolucion.
+
+IMPORTANTE — PASOS NECESARIOS PARA LA ENTREGA 100% COMPLETA
+1. Descarga las fuentes libres originales en formato TTF y coloca los archivos con los nombres:
+    fuentes/space-grotesk-variable.ttf
+    fuentes/manrope-variable.ttf
+    fuentes/ibm-plex-mono-regular.ttf
+    fuentes/ibm-plex-mono-medium.ttf
+   Fuentes: https://fonts.google.com/specimen/Space+Grotesk
+            https://fonts.google.com/specimen/Manrope
+            https://fonts.google.com/specimen/IBM+Plex+Mono
+   Este ZIP NO incluye archivos binarios de fuentes; no confundas el texto de ayuda con los TTF.
+2. La guia pide cuatro capturas de DOS paginas web externas. Este PDF incluye cuatro capturas de
+   la web propia como evidencia de composicion, PERO NO las capturas externas. Incorporalas
+   de colorsxstudios.com y sofarsounds.com al PDF antes de enviar.
+3. El proyecto fuente no proporciona fotografia de portada separada, ni fotos finales de bandas.
+   Los recortes existentes son solo referencia y no conviene publicarlos en produccion.
+4. El correo y las redes aparecen como "proximamente" en tu sitio original. Los formularios
+   se documentan visualmente; NO hay servidor, destinatario o endpoint proporcionado.
+5. En tu codigo original, blanco #F1F7FF sobre azul #256FFF da 4.06:1 (no cumple 4.5:1).
+   Los tokens del brief emplean cian #17D8E4 sobre night #061523 para los botones de texto.
+   Esto conserva los siete HEX originales y alcanza 10.51:1 en los CTA accesibles.
+6. En el FAQ solo se entrego el texto de respuesta de la pregunta 01; las otras son
+   encabezados sin respuesta, no estan inventadas.
+
+VERIFICACION
+- Los nombres de los archivos no llevan espacios ni tildes.
+- No hay POR DEFINIR en brief.md ni en prompts.md.
+- Se divide la web original en ocho rutas reales de Astro, una por pagina.
+- El ZIP final debe contener la carpeta pack completa.

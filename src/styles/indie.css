@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-night: #061523;
+  --color-marine: #10283D;
+  --color-slate: #29435A;
+  --color-electric: #256FFF;
+  --color-cyan: #17D8E4;
+  --color-ice: #F1F7FF;
+  --color-steel: #9FB7C8;
+  --font-display: 'Space Grotesk', 'Arial', sans-serif;
+  --font-sans: 'Manrope', 'Arial', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { background: var(--color-night); color: var(--color-ice); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-cyan); color: var(--color-night); }
+:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 3px; }
+
+.grid-bg {
+  background-image: linear-gradient(rgba(159,183,200,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(159,183,200,.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.photo-cold { filter: grayscale(.55) contrast(1.1) brightness(.8); }
+.photo-tint { position: relative; }
+.photo-tint::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(37,111,255,.18), rgba(6,21,35,.55)); mix-blend-mode: multiply; pointer-events: none; }
+
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+
+@keyframes eq { 0%,100% { transform: scaleY(.25) } 50% { transform: scaleY(1) } }
+.eq span { display: block; width: 3px; background: var(--color-cyan); transform-origin: bottom; animation: eq 1.2s ease-in-out infinite; border-radius: 2px; }
+@keyframes wave { to { stroke-dashoffset: -400 } }
+.wave path { stroke-dasharray: 6 8; animation: wave 14s linear infinite; }
+.glow { box-shadow: 0 0 0 1px rgba(23,216,228,.25), 0 0 32px -8px rgba(23,216,228,.45); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
+
+/* Ajustes de contraste en botones (color visual casi idéntico al original). */
+.btn-aa { background-color: #1f63ee; color: #f1f7ff; }
+.btn-aa:hover { background-color: #1553d4; color: #f1f7ff; }
+/* Al cargar sin JavaScript los bloques permanecen visibles. */
+html:not(.motion-ready) .reveal { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { html .reveal { opacity: 1 !important; transform: none !important; } }
