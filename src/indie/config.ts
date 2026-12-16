@@ -14,18 +14,18 @@ export const CONVOCATORIA = {
   abierta: true,
 };
 
-/** Redes y contacto oficiales. Deja vacío ('') hasta tener las direcciones reales. */
+/** WhatsApp oficial: solo dígitos, con código de país (Ecuador = 593, sin el 0 inicial). */
+export const WHATSAPP_NUMERO = "593980955641";
+export const WHATSAPP_MENSAJE = "Hola, Indie Lab Ecuador. Quisiera conocer más sobre el programa.";
+
+/** Redes y contacto oficiales. Al pulsarlos, el visitante es redirigido a cada destino. */
 export const SOCIAL = {
-  instagram: "",
-  email: "",
-  youtube: "",
-  spotify: "",
+  instagram: "https://www.instagram.com/orugaby_/",
+  email: "gabrielavivarona@gmail.com",
+  whatsapp: `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(WHATSAPP_MENSAJE)}`,
 };
 
 export const PRIVACY_URL = "/privacidad";
-
-/** Las fotografías de artistas, ensayos y conciertos están pendientes de autorización.
- * No se cargan imágenes temporales ni URLs externas mientras no exista material aprobado. */
 
 export type Artist = {
   rol: string;
@@ -33,19 +33,36 @@ export type Artist = {
   genero?: string;
   ciudad?: string;
   bio?: string;
+  /** Ruta de la foto, p. ej. "/imagenes/banda-1.jpg" (archivo dentro de public/imagenes). */
   foto?: string;
+  /** Texto alternativo que describe la foto. */
+  fotoAlt?: string;
   links?: { spotify?: string; instagram?: string; youtube?: string; contacto?: string };
   confirmada: boolean;
 };
 
-/** Catálogo de artistas. Completa los datos solo con información real y autorizada. */
+/** Catálogo de artistas. Cada bloque es una tarjeta TRACK. Las fotos van en public/imagenes/. */
 export const ARTISTS: Artist[] = [
   {
-    rol: "BANDA FUNDADORA",
-    confirmada: false,
-    bio: "Espacio preparado para incorporar próximamente el nombre, fotografía y descripción auténticos de la banda inicial.",
+    rol: "BANDA ECUATORIANA",
+    nombre: "Lolabúm",
+    genero: "Rock / indie alternativo",
+    ciudad: "Quito",
+    bio: "Banda de rock e indie alternativo formada en Quito en 2014. Publicó los álbumes El Cielo (2016) y Tristes Trópicos (2018) y ha llevado su música a festivales dentro y fuera del país, como el Estéreo Picnic en Bogotá.",
+    foto: "/imagenes/banda-1.jpg",
+    fotoAlt: "Fotografía de la banda Lolabúm",
+    confirmada: true,
   },
-  { rol: "PRÓXIMA BANDA", confirmada: false, bio: "Convocatoria abierta." },
+  {
+    rol: "CANTAUTOR ECUATORIANO",
+    nombre: "Alex Ponce",
+    genero: "Pop / pop rock",
+    ciudad: "Cuenca",
+    bio: "Cantautor cuencano que debutó en 2020 con el sencillo «Distancia» y publicó Ser humano en 2023 con el sello NEON16. En 2025 fue el primer ecuatoriano en la lista Future of Music de Rolling Stone en Español y el primero nominado a los Premios Juventud.",
+    foto: "/imagenes/banda-2.jpg",
+    fotoAlt: "Fotografía del cantautor Alex Ponce",
+    confirmada: true,
+  },
   { rol: "PRÓXIMA BANDA", confirmada: false, bio: "Convocatoria abierta." },
 ];
 
