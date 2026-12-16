@@ -646,13 +646,28 @@ function Artists() {
                 onClick={() => setSelected(selected === i ? null : i)}
                 className="relative block aspect-[4/3] w-full overflow-hidden text-left focus-visible:outline-cyan"
               >
-                <div className="grid-bg absolute inset-0 flex flex-col items-center justify-center gap-6 bg-[radial-gradient(ellipse_at_50%_45%,rgba(23,216,228,.15),transparent_48%)]">
-                  <div className="relative grid h-28 w-28 place-items-center rounded-full border border-slate transition-colors duration-500 group-hover:border-cyan">
-                    <div className="h-20 w-20 rounded-full border border-dashed border-steel/40 transition-transform duration-[2s] group-hover:rotate-180" />
-                    <div className="absolute h-3 w-3 rounded-full bg-cyan shadow-[0_0_14px_#17D8E4]" />
+                {ar.foto ? (
+                  <>
+                    <img
+                      src={ar.foto}
+                      alt={ar.fotoAlt ?? `Fotografía de ${ar.nombre ?? ar.rol}`}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                    <div
+                      className="absolute inset-0 bg-gradient-to-t from-night/85 via-night/10 to-night/60"
+                      aria-hidden="true"
+                    />
+                  </>
+                ) : (
+                  <div className="grid-bg absolute inset-0 flex flex-col items-center justify-center gap-6 bg-[radial-gradient(ellipse_at_50%_45%,rgba(23,216,228,.15),transparent_48%)]">
+                    <div className="relative grid h-28 w-28 place-items-center rounded-full border border-slate transition-colors duration-500 group-hover:border-cyan">
+                      <div className="h-20 w-20 rounded-full border border-dashed border-steel/40 transition-transform duration-[2s] group-hover:rotate-180" />
+                      <div className="absolute h-3 w-3 rounded-full bg-cyan shadow-[0_0_14px_#17D8E4]" />
+                    </div>
+                    <Eq bars={9} h={16} />
                   </div>
-                  <Eq bars={9} h={16} />
-                </div>
+                )}
                 <span className="absolute top-4 left-4 font-mono text-[10px] tracking-[0.2em] text-cyan">
                   TRACK 0{i + 1}
                 </span>
@@ -710,10 +725,12 @@ function Artists() {
         <p className="mt-3 font-mono text-[10px] tracking-[.14em] text-steel">
           ← DESLIZA PARA DESCUBRIR →
         </p>
-        <p className="reveal mt-8 font-mono text-[11px] text-steel/80">
-          Las fotografías de artistas reales se incorporarán cuando estén confirmadas y cuenten con
-          autorización.
-        </p>
+        {!ARTISTS.some((a) => a.foto) && (
+          <p className="reveal mt-8 font-mono text-[11px] text-steel/80">
+            Las fotografías de artistas reales se incorporarán cuando estén confirmadas y cuenten
+            con autorización.
+          </p>
+        )}
         <div className="reveal mt-10 flex flex-wrap gap-3">
           <Btn href="/postula">POSTULA PARA FORMAR PARTE</Btn>
           <Btn href="/contacto?motivo=Artistas" variant="ghost">
@@ -1192,7 +1209,7 @@ function Contact({ motivo, setMotivo }: { motivo: string; setMotivo: (m: string)
           <div className="reveal mt-10 flex flex-wrap gap-3">
             <SocialBtn label="INSTAGRAM" href={SOCIAL.instagram} />
             <SocialBtn label="CORREO" href={SOCIAL.email ? `mailto:${SOCIAL.email}` : ""} />
-            <SocialBtn label="WHATSAPP" href="" />
+            <SocialBtn label="WHATSAPP" href={SOCIAL.whatsapp} />
           </div>
         </div>
         <form
